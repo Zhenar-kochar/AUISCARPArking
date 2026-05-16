@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUIS Parking</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="auis_parking.css" />
+</head>
+<body>
+
+  <div class="screen-label" id="screen-label-text">Screen 1 of 4 — Home</div>
+
+  <!-- ======================== SCREEN 1: HOME ======================== -->
+  <div class="phone active" id="screen-1">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <span>●●●</span>
+    </div>
+    <div class="screen-content">
+
+      <div class="home-header">
+        <div class="home-logo">AUIS Parking</div>
+        <button class="alert-badge" onclick="goTo(4)">2 Alerts</button>
+      </div>
+
+      <div class="map-preview">
+        <div class="map-road-h"></div>
+        <div class="map-road-v"></div>
+        <div class="map-pin map-pin-a"></div>
+        <div class="map-pin map-pin-b"></div>
+        <div class="map-pin map-pin-c"></div>
+        <div class="map-label">AUIS Campus</div>
+      </div>
+
+      <div class="home-hero">
+        <h1>Find your spot</h1>
+        <p>3 lots · Updated just now</p>
+      </div>
+
+      <div class="lot-cards">
+        <div class="lot-card available" onclick="goTo(2)">
+          <div class="lot-dot dot-green"></div>
+          <div class="lot-info">
+            <div class="lot-name">Lot C</div>
+            <div class="lot-sub">North entrance · 3 min walk</div>
+          </div>
+          <div class="lot-spaces spaces-green">18</div>
+        </div>
+        <div class="lot-card limited" onclick="goTo(2)">
+          <div class="lot-dot dot-yellow"></div>
+          <div class="lot-info">
+            <div class="lot-name">Lot B</div>
+            <div class="lot-sub">West gate · 5 min walk</div>
+          </div>
+          <div class="lot-spaces spaces-yellow">5</div>
+        </div>
+        <div class="lot-card full">
+          <div class="lot-dot dot-red"></div>
+          <div class="lot-info">
+            <div class="lot-name">Main Lot (A)</div>
+            <div class="lot-sub">Main entrance · Full</div>
+          </div>
+          <div class="lot-spaces spaces-red">0</div>
+        </div>
+      </div>
+
+      <button class="primary-btn" style="margin-top: 16px;" onclick="goTo(2)">
+        Find parking →
+      </button>
+
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+
+  <!-- ======================== SCREEN 2: AVAILABILITY ======================== -->
+  <div class="phone" id="screen-2">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <span>●●●</span>
+    </div>
+    <div class="screen-content">
+
+      <div class="screen-header">
+        <div class="back-btn" onclick="goTo(1)">←</div>
+        <div class="screen-title">Parking availability</div>
+      </div>
+
+      <!-- Lot C -->
+      <div class="avail-lot">
+        <div class="avail-top">
+          <div class="avail-name-row">
+            <div class="lot-dot dot-green"></div>
+            <div class="avail-name">Lot C</div>
+          </div>
+          <div class="avail-status status-avail">Available</div>
+        </div>
+        <div class="avail-progress">
+          <div class="progress-fill fill-green" style="width: 28%"></div>
+        </div>
+        <div class="avail-meta">
+          <div class="avail-count">18 of 64 spots taken</div>
+          <button class="nav-btn" onclick="goTo(3)">Navigate →</button>
+        </div>
+      </div>
+
+      <!-- Lot B -->
+      <div class="avail-lot">
+        <div class="avail-top">
+          <div class="avail-name-row">
+            <div class="lot-dot dot-yellow"></div>
+            <div class="avail-name">Lot B</div>
+          </div>
+          <div class="avail-status status-limited">Limited</div>
+        </div>
+        <div class="avail-progress">
+          <div class="progress-fill fill-yellow" style="width: 88%"></div>
+        </div>
+        <div class="avail-meta">
+          <div class="avail-count">53 of 60 spots taken</div>
+          <button class="nav-btn" onclick="goTo(3)">Navigate →</button>
+        </div>
+      </div>
+
+      <!-- Main Lot A -->
+      <div class="avail-lot">
+        <div class="avail-top">
+          <div class="avail-name-row">
+            <div class="lot-dot dot-red"></div>
+            <div class="avail-name">Main Lot (A)</div>
+          </div>
+          <div class="avail-status status-full">Full</div>
+        </div>
+        <div class="avail-progress">
+          <div class="progress-fill fill-red" style="width: 100%"></div>
+        </div>
+        <div class="avail-meta">
+          <div class="avail-count">120 of 120 spots taken</div>
+          <button class="nav-btn" disabled>Full</button>
+        </div>
+      </div>
+
+      <button class="primary-btn" style="margin-top: auto; padding-top: 16px;" onclick="goTo(3)">
+        Route to best lot →
+      </button>
+
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+
+  <!-- ======================== SCREEN 3: ROUTE ======================== -->
+  <div class="phone" id="screen-3">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <span>●●●</span>
+    </div>
+    <div class="screen-content">
+
+      <div class="screen-header">
+        <div class="back-btn" onclick="goTo(2)">←</div>
+        <div class="screen-title">Route to Lot C</div>
+      </div>
+
+      <div class="route-map">
+        <svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="160" fill="#E8E3DC"/>
+          <rect x="0"   y="72"  width="280" height="16" fill="#D0C9C0" rx="2"/>
+          <rect x="130" y="0"   width="16"  height="160" fill="#D0C9C0" rx="2"/>
+          <rect x="60"  y="40"  width="50"  height="35" fill="#C8C0B6" rx="4"/>
+          <rect x="170" y="50"  width="60"  height="28" fill="#C8C0B6" rx="4"/>
+          <rect x="165" y="100" width="45"  height="30" fill="#C8C0B6" rx="4"/>
+          <circle cx="40" cy="110" r="7" fill="#E8533A" stroke="#fff" stroke-width="2"/>
+          <text x="40" y="128" font-size="8" fill="#3D3530" text-anchor="middle" font-family="sans-serif" font-weight="600">YOU</text>
+          <path d="M40 103 L40 80 Q40 80 80 80 Q130 80 130 80 L130 55 Q130 40 155 40 Q190 40 195 40"
+                stroke="#1E1A18" stroke-width="2.5" fill="none" stroke-dasharray="5,3" stroke-linecap="round"/>
+          <circle cx="195" cy="40" r="7" fill="#3DBE6A" stroke="#fff" stroke-width="2"/>
+          <text x="195" y="28" font-size="8" fill="#1A7A3A" text-anchor="middle" font-family="sans-serif" font-weight="700">LOT C</text>
+        </svg>
+      </div>
+
+      <div class="route-row">
+        <div class="route-card">
+          <div class="route-card-label">Distance</div>
+          <div class="route-card-value">0.4 km</div>
+          <div class="route-card-sub">from your location</div>
+        </div>
+        <div class="route-card">
+          <div class="route-card-label">Walk time</div>
+          <div class="route-card-value">5 min</div>
+          <div class="route-card-sub">at normal pace</div>
+        </div>
+      </div>
+
+      <div class="route-card">
+        <div class="route-card-label">Recommended · Lot C</div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-top: 2px;">
+          <div class="lot-dot dot-green" style="margin: 0;"></div>
+          <div style="font-size: 14px; color: #1E1A18;">18 spaces available right now</div>
+        </div>
+        <div class="route-step" style="margin-top: 12px;">
+          <div class="step-num">1</div>
+          <div class="step-text">Head north on University Ave</div>
+        </div>
+        <div class="route-step">
+          <div class="step-num">2</div>
+          <div class="step-text">Turn right at the North Gate</div>
+        </div>
+        <div class="route-step">
+          <div class="step-num">3</div>
+          <div class="step-text">Lot C is on your left</div>
+        </div>
+      </div>
+
+      <button class="primary-btn" style="margin-top: auto;" onclick="goTo(1)">
+        Start navigation →
+      </button>
+
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+
+  <!-- ======================== SCREEN 4: ALERTS ======================== -->
+  <div class="phone" id="screen-4">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <span>●●●</span>
+    </div>
+    <div class="screen-content" style="padding: 0 0 24px;">
+
+      <div class="alert-header-section">
+        <div class="screen-header" style="margin-bottom: 12px; padding: 0;">
+          <div class="back-btn" onclick="goTo(1)" style="background: #3D3530; border-color: #3D3530; color: #F8F5F2;">←</div>
+          <div class="screen-title" style="color: #F8F5F2;">Alerts</div>
+        </div>
+        <div class="alert-header-title">Active alerts</div>
+        <div class="alert-header-value">4 updates</div>
+        <div class="alert-header-sub">Last refreshed · just now</div>
+      </div>
+
+      <div style="padding: 0 20px; flex: 1;">
+        <div class="alert-item urgent">
+          <div class="alert-icon icon-red">🔴</div>
+          <div>
+            <div class="alert-text-title">Main Lot is full</div>
+            <div class="alert-text-body">No spaces available. Expected to open after 11:30 AM.</div>
+            <div class="alert-time">2 min ago</div>
+          </div>
+        </div>
+        <div class="alert-item warning">
+          <div class="alert-icon icon-yellow">🟡</div>
+          <div>
+            <div class="alert-text-title">Lot B down to 5 spots</div>
+            <div class="alert-text-body">Filling up fast. Reserve your spot now.</div>
+            <div class="alert-time">5 min ago</div>
+          </div>
+        </div>
+        <div class="alert-item success">
+          <div class="alert-icon icon-green">🟢</div>
+          <div>
+            <div class="alert-text-title">Lot C has 18 spaces</div>
+            <div class="alert-text-body">Best option right now. 5 min walk from main building.</div>
+            <div class="alert-time">just now</div>
+          </div>
+        </div>
+        <div class="alert-item info">
+          <div class="alert-icon icon-blue">⏰</div>
+          <div>
+            <div class="alert-text-title">Arrive 15 min early</div>
+            <div class="alert-text-body">Event on campus today. Parking fills quickly between 8–10 AM.</div>
+            <div class="alert-time">Today · 8:00 AM</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding: 0 20px; margin-top: 8px;">
+        <button class="primary-btn" onclick="goTo(2)">View all lots →</button>
+      </div>
+
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+
+  <!-- ======================== NAV DOTS ======================== -->
+  <div class="screen-nav">
+    <button class="nav-dot active" id="dot-1" onclick="goTo(1)" aria-label="Screen 1"></button>
+    <button class="nav-dot"        id="dot-2" onclick="goTo(2)" aria-label="Screen 2"></button>
+    <button class="nav-dot"        id="dot-3" onclick="goTo(3)" aria-label="Screen 3"></button>
+    <button class="nav-dot"        id="dot-4" onclick="goTo(4)" aria-label="Screen 4"></button>
+  </div>
+
+  <script>
+    const labels = [
+      'Screen 1 of 4 — Home',
+      'Screen 2 of 4 — Parking availability',
+      'Screen 3 of 4 — Route to Lot C',
+      'Screen 4 of 4 — Alerts'
+    ];
+
+    function goTo(n) {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('screen-' + i).classList.toggle('active', i === n);
+        document.getElementById('dot-' + i).classList.toggle('active', i === n);
+      }
+      document.getElementById('screen-label-text').textContent = labels[n - 1];
+    }
+  </script>
+
+</body>
+</html>
